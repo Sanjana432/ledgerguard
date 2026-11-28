@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1eb">
+  <title>LedgerGuard — Settlement review</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to settlement review</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a href="/" class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>LedgerGuard</a>
+      <span class="environment">Local demo workspace</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <header class="intro">
+      <div>
+        <h1>Settlement review</h1>
+        <p>See which payments agree with the processor’s statement and what needs a closer look.</p>
+      </div>
+      <a class="button outline" href="/api/sample.csv" download="ledgerguard-sample.csv">Get sample CSV <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <p id="status" class="status" role="status">Loading the sample statement…</p>
+    <div id="results" hidden>
+      <section class="overview" aria-labelledby="overview-title">
+        <div class="overview-intro">
+          <h2 id="overview-title">Statement summary</h2>
+          <p id="statement-name"></p>
+          <div id="review-count"></div>
+          <p id="match-count"></p>
+          <div id="distribution" class="distribution" aria-hidden="true"></div>
+        </div>
+        <div class="overview-totals">
+          <div class="total">
+            <h3>Ledger captures</h3><p id="ledger-total"></p><span id="ledger-detail"></span>
+          </div>
+          <div class="total">
+            <h3>Statement gross</h3><p id="statement-total"></p><span id="statement-detail"></span>
+          </div>
+          <div class="total">
+            <h3>Confirmed matches</h3><p id="matched-total"></p><span id="matched-detail"></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="layout">
+        <section class="panel recon" aria-labelledby="recon-title">
+          <div class="panel-head">
+            <h2 id="recon-title">Payment references</h2>
+            <div class="filters" aria-label="Filter payments">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="review" aria-pressed="false">Needs review</button>
+              <button type="button" data-filter="matched" aria-pressed="false">Matched</button>
+            </div>
+          </div>
+
+          <div class="table-frame">
+            <table aria-label="Payment reconciliation results">
+              <thead>
+                <tr><th scope="col">Payment</th><th scope="col">Ledger</th><th scope="col">Statement</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody id="payment-rows"></tbody>
+            </table>
+            <p class="empty" id="empty" hidden>No payments in this view.</p>
+          </div>
+          <div class="paging" id="paging" hidden>
+            <button type="button" class="button outline" id="previous-page">Previous</button>
+            <span id="page-label" role="status"></span>
+            <button type="button" class="button outline" id="next-page">Next</button>
+          </div>
+          <section class="inspector" id="inspector" aria-labelledby="detail-title" hidden>
+            <div class="detail-head"><h3 id="detail-title"></h3><span id="detail-status" class="pill"></span></div>
+            <p id="detail-copy"></p>
+            <ul id="detail-lines" aria-label="Statement lines"></ul>
+          </section>
+
+          <details class="import" id="import">
+            <summary>Use a different statement</summary>
+            <form id="statement-form">
+              <label for="statement-file">Settlement CSV</label>
+              <p class="hint" id="csv-help">Use <code>settlement_id,payment_ref,amount_minor</code>. Enter amounts in paise. Importing compares rows without adding ledger entries.</p>
+              <input type="file" id="statement-file" accept=".csv,text/csv" aria-describedby="csv-help" required>
+              <div class="form-actions">
+                <button type="submit" class="button primary">Compare statement</button>
+                <button type="button" class="button quiet" id="use-sample">Use sample</button>
+              </div>
+              <p class="hint" id="import-status" role="status"></p>
+            </form>
+          </details>
+        </section>
+
+        <section class="panel capture" aria-labelledby="capture-title">
+          <h2 id="capture-title">Record a simulated capture</h2>
+          <p class="hint">Submit the same draft twice to replay it. Each unique payment produces one balanced journal entry.</p>
+          <form id="capture-form">
+            <label for="reference">Payment reference</label>
+            <input id="reference" value="PAY-2408" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,63}" autocomplete="off" required>
+            <label for="amount">Amount in rupees</label>
+            <span class="amount-frame"><span aria-hidden="true">₹</span><input id="amount" value="249.00" inputmode="decimal" maxlength="11" pattern="[0-9]{1,8}(\.[0-9]{1,2})?" autocomplete="off" required></span>
+            <label for="retry-key">Retry key</label>
+            <input id="retry-key" value="shop-retry-2408" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,63}" autocomplete="off" required>
+            <button type="submit" class="button primary">Record capture</button>
+          </form>
+          <p id="capture-status" class="capture-status" role="status">The sample draft matches the payment missing from the ledger.</p>
+          <div id="postings" class="postings" hidden>
+            <h3>Journal entry <span id="journal-id"></span></h3>
+            <dl id="posting-lines"></dl>
+          </div>
+        </section>
+      </div>
+      <p class="foot">Synthetic demo. Captures stay in this local workspace until the server stops.</p>
+    </div>
+  </main>
+</body>
+</html>
