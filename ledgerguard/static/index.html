@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1eb">
+  <meta name="theme-color" content="#f1f5f8">
   <title>LedgerGuard — Settlement review</title>
   <link rel="stylesheet" href="/style.css">
   <script defer src="/app.js"></script>
@@ -13,7 +13,7 @@
   <header class="mast">
     <div class="wrap mast-inner">
       <a href="/" class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>LedgerGuard</a>
-      <span class="environment">Local demo workspace</span>
+      <span class="environment">Simulated workspace</span>
     </div>
   </header>
 
@@ -21,7 +21,7 @@
     <header class="intro">
       <div>
         <h1>Settlement review</h1>
-        <p>See which payments agree with the processor’s statement and what needs a closer look.</p>
+        <p>Compare processor settlements with ledger captures and resolve payment discrepancies.</p>
       </div>
       <a class="button outline" href="/api/sample.csv" download="ledgerguard-sample.csv">Get sample CSV <span aria-hidden="true">↓</span></a>
     </header>
@@ -60,7 +60,7 @@
             </div>
           </div>
 
-          <div class="table-frame">
+          <div class="table-frame" tabindex="0" role="region" aria-labelledby="recon-title">
             <table aria-label="Payment reconciliation results">
               <thead>
                 <tr><th scope="col">Payment</th><th scope="col">Ledger</th><th scope="col">Statement</th><th scope="col">Status</th></tr>
