@@ -43,3 +43,5 @@ Here, `settlement_id` identifies the individual statement line and `payment_ref`
 - **Interview discussion.** A SQLite transaction can make local effects atomic. For an external processor call, use the processor's idempotency key and treat a timeout as an unknown outcome until you query or reconcile it. Test that strategy with injected timeouts and process restarts using a synthetic external adapter.
 
 [SQLite transaction behavior](https://www.sqlite.org/lang_transaction.html)
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
